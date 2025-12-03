@@ -1,38 +1,100 @@
-.App {
-  text-align: center;
+/* Global App Styles */
+
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+body {
+  margin: 0;
+  padding: 0;
+  background: #f5f7fa;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(26, 54, 93, 0.2);
+  color: #1a365d;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid #1a365d;
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ant Design overrides */
+.ant-btn:focus-visible {
+  outline: 2px solid #b7791f;
+  outline-offset: 2px;
+}
+
+.ant-card {
+  border-radius: 12px;
+}
+
+.ant-modal-content {
+  border-radius: 16px;
+}
+
+.ant-drawer-content {
+  border-radius: 16px 0 0 16px;
+}
+
+.ant-message-notice-content {
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Transition defaults */
+.ant-card,
+.ant-btn,
+.ant-input,
+.ant-checkbox-wrapper,
+.ant-radio-button-wrapper {
+  transition: all 0.2s ease;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: #fff;
   }
-}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  .no-print {
+    display: none !important;
   }
 }

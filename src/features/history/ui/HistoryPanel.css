@@ -1,0 +1,140 @@
+.history-panel .ant-drawer-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.history-panel .ant-drawer-body {
+  padding: 0;
+}
+
+.history-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #1a365d;
+}
+
+.history-panel__header .anticon {
+  font-size: 1.125rem;
+}
+
+.history-panel__empty-text {
+  color: #718096;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.history-panel__list {
+  padding: 0.5rem;
+}
+
+.history-panel__item {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  padding: 1rem !important;
+  transition: all 0.2s ease;
+}
+
+.history-panel__item:hover {
+  border-color: #1a365d;
+  box-shadow: 0 4px 12px rgba(26, 54, 93, 0.08);
+}
+
+.history-panel__item .ant-list-item-action {
+  margin-top: 0.75rem;
+  margin-left: 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.history-panel__item .ant-list-item-action > li {
+  padding: 0;
+}
+
+.history-panel__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.history-panel__item-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.history-panel__item-conclusion {
+  font-size: 0.875rem;
+  color: #2d3748;
+  line-height: 1.4;
+}
+
+.history-panel__item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.history-panel__item-date {
+  font-size: 0.75rem;
+}
+
+.history-panel__item-steps {
+  font-size: 0.7rem;
+  border-radius: 10px;
+}
+
+.history-panel__item-notes {
+  padding: 0.5rem 0.75rem;
+  background: #f7fafc;
+  border-radius: 8px;
+  margin-top: 0.25rem;
+}
+
+.history-panel__item-notes .ant-typography {
+  font-size: 0.8rem;
+  display: block;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 576px) {
+  .history-panel .ant-drawer-content-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .history-panel__list {
+    padding: 0.375rem;
+  }
+
+  .history-panel__item {
+    padding: 0.875rem !important;
+    border-radius: 10px;
+  }
+
+  .history-panel__item-conclusion {
+    font-size: 0.8rem;
+  }
+
+  .history-panel__item .ant-list-item-action {
+    justify-content: flex-start;
+  }
+
+  .history-panel__item-notes {
+    padding: 0.375rem 0.5rem;
+  }
+
+  .history-panel__item-notes .ant-typography {
+    font-size: 0.75rem;
+  }
+}

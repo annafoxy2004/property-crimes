@@ -1,0 +1,173 @@
+.decision-tree-graph {
+  background: linear-gradient(145deg, #ffffff 0%, #f7fafc 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(26, 54, 93, 0.08);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.decision-tree-graph__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1a365d;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.decision-tree-graph__complete-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #276749;
+  background: rgba(39, 103, 73, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.decision-tree-graph__container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 transparent;
+}
+
+.decision-tree-graph__container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.decision-tree-graph__container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.decision-tree-graph__container::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.decision-tree-graph__svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.decision-tree-graph--empty {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.decision-tree-graph__placeholder {
+  text-align: center;
+  color: #a0aec0;
+}
+
+.decision-tree-graph__placeholder svg {
+  margin-bottom: 1rem;
+  opacity: 0.6;
+  max-width: 100px;
+  height: auto;
+}
+
+.decision-tree-graph__placeholder p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* D3 элементы */
+.tree-link {
+  transition: stroke 0.3s ease;
+}
+
+.link-label {
+  pointer-events: none;
+  user-select: none;
+}
+
+.node-group {
+  cursor: pointer;
+}
+
+.node-group circle {
+  transition: filter 0.2s ease;
+}
+
+.node-group:hover circle {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) brightness(1.1);
+}
+
+.node-label {
+  pointer-events: none;
+  user-select: none;
+  max-width: 200px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 992px) {
+  .decision-tree-graph {
+    padding: 1.25rem;
+  }
+
+  .decision-tree-graph__title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .decision-tree-graph {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .decision-tree-graph__title {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .decision-tree-graph__complete-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+
+  .decision-tree-graph--empty {
+    min-height: 120px;
+  }
+
+  .decision-tree-graph__placeholder svg {
+    max-width: 80px;
+    margin-bottom: 0.75rem;
+  }
+
+  .decision-tree-graph__placeholder p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .decision-tree-graph {
+    padding: 0.875rem;
+  }
+
+  .decision-tree-graph__title {
+    font-size: 0.9rem;
+  }
+
+  .decision-tree-graph--empty {
+    min-height: 100px;
+  }
+
+  .decision-tree-graph__placeholder svg {
+    max-width: 60px;
+  }
+
+  .decision-tree-graph__placeholder p {
+    font-size: 0.75rem;
+  }
+}

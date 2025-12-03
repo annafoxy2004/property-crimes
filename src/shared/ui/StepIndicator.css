@@ -1,0 +1,85 @@
+.step-indicator {
+  margin-bottom: 1.5rem;
+}
+
+.step-indicator__progress {
+  height: 6px;
+  background: rgba(26, 54, 93, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.step-indicator__bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1a365d 0%, #b7791f 100%);
+  border-radius: 3px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-indicator__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.step-indicator__number {
+  font-size: 0.875rem;
+  color: #1a365d;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.step-indicator__name {
+  font-size: 0.875rem;
+  color: #4a5568;
+  font-style: italic;
+  text-align: right;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .step-indicator {
+    margin-bottom: 1.25rem;
+  }
+
+  .step-indicator__progress {
+    height: 5px;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-indicator__number,
+  .step-indicator__name {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .step-indicator {
+    margin-bottom: 1rem;
+  }
+
+  .step-indicator__progress {
+    height: 4px;
+  }
+
+  .step-indicator__info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .step-indicator__number {
+    font-size: 0.75rem;
+  }
+
+  .step-indicator__name {
+    font-size: 0.75rem;
+    text-align: left;
+  }
+}

@@ -1,70 +1,101 @@
-# Getting Started with Create React App
+# Система квалификации преступлений против собственности
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Интерактивное веб-приложение для квалификации преступлений против собственности по статьям 205–212 Уголовного кодекса Кыргызской Республики.
 
-## Available Scripts
+## Возможности
 
-In the project directory, you can run:
+- 🎯 **Пошаговый опросник** — интуитивный алгоритм определения состава преступления
+- 📊 **Визуализация D3** — наглядное отображение пути квалификации
+- 📈 **Статистика** — графики и диаграммы по истории квалификаций (Recharts)
+- 💾 **История** — сохранение результатов в localStorage
+- 🖨️ **Печать** — вывод результатов на печать
+- 📱 **Адаптивность** — работает на всех устройствах
 
-### `npm start`
+## Охватываемые статьи УК КР
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Статья | Название                               |
+| ------ | -------------------------------------- |
+| 205    | Кража                                  |
+| 205-1  | Скотокрадство                          |
+| 206    | Грабёж                                 |
+| 207    | Разбой                                 |
+| 208    | Вымогательство                         |
+| 209    | Мошенничество                          |
+| 209-1  | Компьютерное мошенничество             |
+| 210    | Присвоение или растрата                |
+| 211    | Угон                                   |
+| 212    | Самовольное занятие земельного участка |
+| 216    | Причинение имущественного ущерба       |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Технологии
 
-### `npm test`
+- **React 19** — UI библиотека
+- **Zustand** — управление состоянием
+- **D3.js** — визуализация дерева решений
+- **Ant Design** — UI компоненты
+- **Recharts** — графики и диаграммы
+- **React Hook Form** — работа с формами
+- **Day.js** — работа с датами
+- **FSD Architecture** — архитектура проекта
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Структура проекта (FSD)
 
-### `npm run build`
+```
+src/
+├── app/                    # Инициализация приложения
+├── pages/                  # Страницы
+│   └── home/              # Главная страница
+├── widgets/               # Виджеты (сложные блоки)
+│   ├── decision-tree-graph/   # D3 визуализация
+│   └── statistics/            # Статистика
+├── features/              # Фичи
+│   ├── questionnaire/     # Опросник
+│   ├── result/            # Результаты
+│   └── history/           # История
+├── entities/              # Бизнес-сущности
+│   ├── decision-tree/     # Дерево решений
+│   └── session/           # Сессия (Zustand store)
+└── shared/                # Переиспользуемое
+    ├── config/            # Конфигурация, тема
+    ├── lib/               # Утилиты
+    └── ui/                # UI компоненты
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Установка и запуск
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Установка зависимостей
+npm install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Запуск в режиме разработки
+npm start
 
-### `npm run eject`
+# Сборка для продакшена
+npm run build
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Использование
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Откройте приложение в браузере
+2. Отвечайте на вопросы, выбирая подходящие варианты
+3. Получите квалификацию преступления
+4. Сохраните результат в историю (опционально)
+5. Просматривайте статистику и историю квалификаций
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Алгоритм квалификации
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Система последовательно проверяет:
 
-## Learn More
+1. **Предмет посягательства** — наличие чужого имущества с ценностью
+2. **Характер действий** — изъятие, цель обращения, вверенность имущества
+3. **Способ совершения**:
+   - Насилие (опасное/неопасное)
+   - Угрозы и требования
+   - Обман и злоупотребление доверием
+   - Тайное/открытое изъятие
+4. **Частные составы** — скот, земля, транспорт
+5. **Квалифицирующие признаки** — для определения части статьи
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Лицензия
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT
